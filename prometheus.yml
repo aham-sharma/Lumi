@@ -1,0 +1,26 @@
+# Prometheus configuration for Jarvis metrics
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files:
+  - "jarvis_alerts.yml"
+
+scrape_configs:
+  # Jarvis metrics endpoint
+  - job_name: 'jarvis'
+    static_configs:
+      - targets: ['host.docker.internal:8000']
+    metrics_path: '/api/metrics'
+    scrape_interval: 30s
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

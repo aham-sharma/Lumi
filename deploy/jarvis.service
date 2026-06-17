@@ -1,0 +1,35 @@
+[Unit]
+Description=Jarvis AI Voice Assistant
+After=network-online.target sound.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/jarvis_module_main-gemini
+ExecStart=/home/pi/jarvis_module_main-gemini/.venv/bin/python -m jarvis.main
+Restart=on-failure
+RestartSec=10
+Environment=DISPLAY=:0
+EnvironmentFile=/home/pi/jarvis_module_main-gemini/.env
+
+# Resource limits (prevent runaway memory)
+MemoryMax=1G
+CPUQuota=80%
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/pi/.jarvis /tmp
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=jarvis
+
+[Install]
+WantedBy=multi-user.target

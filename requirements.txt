@@ -1,0 +1,113 @@
+# ══════════════════════════════════════════════════════════════
+# JARVIS AI Voice Assistant — Python Dependencies
+# Install: pip install -r requirements.txt
+# ══════════════════════════════════════════════════════════════
+
+# ── Core ──────────────────────────────────────────────────────
+python-dotenv>=1.0.0          # .env file loading
+PyYAML>=6.0                   # Config file parsing
+numpy>=1.24.0                 # Numerical operations
+Pillow>=10.0.0                # Image processing (vision features)
+requests>=2.31.0              # HTTP client
+psutil>=5.9.0                 # System monitoring (CPU, memory, disk)
+
+# ── AI / LLM ─────────────────────────────────────────────────
+google-genai>=1.0.0           # Gemini AI (primary) — pip install google-genai
+ollama>=0.1.0                 # Ollama local LLM fallback — ollama.com
+
+# ── Speech-to-Text (STT) ─────────────────────────────────────
+SpeechRecognition>=3.10.0     # Audio capture + Google STT fallback
+groq>=0.4.0                   # Groq Whisper STT (fast cloud transcription)
+pyaudio>=0.2.14               # Microphone input stream
+openai-whisper                # Local Whisper model (optional fallback)
+silero-vad                    # Voice Activity Detection
+noisereduce                   # Audio noise suppression
+
+# ── Text-to-Speech (TTS) ─────────────────────────────────────
+edge-tts>=6.1.0               # Microsoft Edge TTS (cloud, high quality)
+pyttsx3>=2.90                 # Offline TTS fallback
+pygame>=2.5.0                 # Audio playback engine
+kokoro-onnx>=0.5.0,<0.6.0    # Kokoro local neural TTS (~100ms latency)
+soundfile>=0.12.0             # WAV file I/O for Kokoro
+
+# ── Wake Word ────────────────────────────────────────────────
+openwakeword>=0.6.0           # "Hey Jarvis" wake word detection
+
+# ── Music ────────────────────────────────────────────────────
+yt-dlp>=2023.12.30            # YouTube audio streaming
+
+# ── System Control ───────────────────────────────────────────
+pyautogui>=0.9.54             # Mouse/keyboard automation
+pyperclip>=1.8.2              # Clipboard access
+pygetwindow>=0.0.9            # Window management
+
+# ── OCR ──────────────────────────────────────────────────────
+pytesseract>=0.3.10           # Optical character recognition
+
+# ── Email & Calendar ─────────────────────────────────────────
+google-auth-oauthlib>=1.0.0   # Google OAuth for Calendar
+google-auth-httplib2>=0.2.0   # Google Auth HTTP transport
+google-api-python-client>=2.100.0  # Google Calendar API
+
+# ── Messaging ────────────────────────────────────────────────
+twilio>=9.0.0                 # WhatsApp / SMS via Twilio
+
+# ── Date / Time ──────────────────────────────────────────────
+python-dateutil>=2.8.2        # Flexible date parsing
+tzdata>=2024.1                # IANA timezone database (Windows)
+
+# ── Web Dashboard ────────────────────────────────────────────
+fastapi>=0.100.0              # REST API framework
+uvicorn>=0.23.0               # ASGI server
+jinja2>=3.1.0                 # HTML templating
+
+# ── Smart Home ───────────────────────────────────────────────
+phue>=1.1                     # Philips Hue bridge control
+
+# ── Documents & Spreadsheets ─────────────────────────────────
+openpyxl>=3.1.0               # Excel (.xlsx) read/write
+pypdf>=3.0.0                  # PDF reading
+python-docx>=0.8.11           # Word (.docx) creation
+python-pptx>=0.6.21           # PowerPoint (.pptx) creation
+
+# ── Charts & PDF Generation ─────────────────────────────────
+matplotlib>=3.7.0             # Chart / graph creation
+fpdf2>=2.7.0                  # PDF generation
+
+# ── Capture & Recording ─────────────────────────────────────
+opencv-python>=4.8.0          # Webcam capture
+sounddevice>=0.4.6            # Audio recording
+scipy>=1.11.0                 # WAV writing
+
+# ── Security ─────────────────────────────────────────────────
+cryptography>=41.0.0          # AES encryption, password vault
+
+# ── Web Scraping ─────────────────────────────────────────────
+beautifulsoup4>=4.12.0        # HTML parsing
+
+# ── Notifications ────────────────────────────────────────────
+plyer>=2.1.0                  # Desktop notifications (cross-platform)
+
+# ── RSS & Webhooks ───────────────────────────────────────────
+feedparser>=6.0.0             # RSS/Atom feed parsing
+
+# ── Translation ──────────────────────────────────────────────
+deep-translator>=1.9.0        # Free Google Translate (no API key)
+
+# ── Browser Automation ───────────────────────────────────────
+playwright>=1.40.0            # Browser automation (run: playwright install chromium)
+
+# ── Screen Capture ───────────────────────────────────────────
+mss>=9.0.0                    # Fast screen capture
+
+# ── Network Tools ────────────────────────────────────────────
+speedtest-cli>=2.1.3          # Internet speed test
+
+# ── Production ───────────────────────────────────────────────
+gunicorn>=21.0.0              # Production WSGI server
+prometheus-client>=0.17.0     # Metrics export
+
+# ── Development & Testing (optional) ─────────────────────────
+pytest>=7.4.0                 # Test runner
+pytest-asyncio>=0.21.0        # Async test support
+pytest-cov>=4.1.0             # Coverage reporting

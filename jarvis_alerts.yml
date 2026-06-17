@@ -1,0 +1,54 @@
+# Prometheus alerting rules for Jarvis
+
+groups:
+  - name: jarvis_alerts
+    rules:
+      # High error rate
+      - alert: JarvisHighErrorRate
+        expr: rate(jarvis_commands_failed_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jarvis has a high error rate"
+          description: "More than 10% of commands are failing"
+
+      # Jarvis down
+      - alert: JarvisDown
+        expr: up{job="jarvis"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Jarvis is down"
+          description: "Jarvis instance is not responding"
+
+      # High memory usage
+      - alert: JarvisHighMemory
+        expr: jarvis_memory_usage_mb > 1024
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jarvis memory usage is high"
+          description: "Memory usage is above 1GB"
+
+      # WhatsApp failures
+      - alert: JarvisWhatsAppFailureRate
+        expr: rate(jarvis_whatsapp_messages_failed_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jarvis WhatsApp is experiencing failures"
+          description: "WhatsApp message failures are above 5%"
+
+      # High STT error rate
+      - alert: JarvisHighSTTErrorRate
+        expr: rate(jarvis_stt_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Jarvis STT is experiencing errors"
+          description: "Speech-to-text error rate is above 10%"

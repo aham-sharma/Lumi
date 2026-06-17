@@ -1,0 +1,109 @@
+# JARVIS - Production Python requirements
+# Install: pip install -r requirements.txt
+
+# --- Core ---
+google-genai>=1.0.0  # Primary Gemini AI client (Ollama is local fallback)
+ollama>=0.1.0  # Local LLM - fast + offline (~0.4s latency)
+python-dotenv>=1.0.0
+PyYAML>=6.0
+numpy>=1.24.0
+Pillow>=10.0.0  # Image processing for vision
+
+# --- Speech-to-Text ---
+SpeechRecognition>=3.10.0
+groq>=0.4.0  # Required for Whisper STT
+pyaudio>=0.2.14
+openai-whisper
+silero-vad
+noisereduce
+rnnoise; platform_machine == "aarch64"
+
+# --- Text-to-Speech ---
+edge-tts>=6.1.0
+pyttsx3>=2.90
+pygame>=2.5.0
+kokoro-onnx>=0.5.0,<0.6.0  # Local neural TTS (~100ms latency, offline)
+soundfile>=0.12.0  # Required by kokoro-onnx for WAV generation
+
+# --- Music ---
+yt-dlp>=2023.12.30
+
+# --- System Control ---
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+pygetwindow>=0.0.9
+psutil>=5.9.0
+
+# --- OCR ---
+pytesseract>=0.3.10
+
+# --- Email and Calendar ---
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.100.0
+
+# --- Messaging ---
+twilio>=9.0.0
+requests>=2.31.0
+
+# --- Date/Time ---
+python-dateutil>=2.8.2
+tzdata>=2024.1  # IANA timezone database for zoneinfo on Windows
+
+# --- Web Dashboard ---
+fastapi>=0.100.0
+uvicorn>=0.23.0
+jinja2>=3.1.0
+
+# --- Smart Home ---
+phue>=1.1
+
+# --- Wake Word ---
+openwakeword>=0.6.0  # Wake word: pip install openwakeword  (models auto-download on first run)
+
+# --- Development/Testing ---
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+black>=23.0.0
+ruff>=0.1.0
+
+# --- Spreadsheets ---
+openpyxl>=3.1.0  # Excel file creation/reading
+pypdf>=3.0.0  # PDF reading fallback
+
+# --- Documents & Presentations ---
+python-docx>=0.8.11  # Word (.docx) creation
+python-pptx>=0.6.21  # PowerPoint (.pptx) creation
+
+# --- Charts & PDF ---
+matplotlib>=3.7.0  # Chart/graph generation
+fpdf2>=2.7.0  # PDF creation from scratch
+
+# --- Capture ---
+opencv-python>=4.8.0  # Webcam photo capture
+sounddevice>=0.4.6  # Microphone audio recording
+scipy>=1.11.0  # WAV file writing
+
+# --- Security ---
+cryptography>=41.0.0  # AES encryption, password vault
+
+# --- Web Scraping ---
+beautifulsoup4>=4.12.0  # HTML parsing for scrape_table, scrape_links, scrape_text
+
+# --- Notifications ---
+plyer>=2.1.0  # Cross-platform desktop notifications
+
+# --- RSS / Webhooks ---
+feedparser>=6.0.0
+# requests already listed above under Messaging
+
+# --- New plugins ---
+deep-translator>=1.9.0      # Translation (free Google Translate, no API key)
+playwright>=1.40.0          # Browser automation (also run: playwright install chromium)
+mss>=9.0.0                  # Fast screen capture for screen recorder
+speedtest-cli>=2.1.3        # Internet speed test for network_tools
+
+# --- Production ---
+gunicorn>=21.0.0
+prometheus-client>=0.17.0

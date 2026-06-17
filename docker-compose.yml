@@ -1,0 +1,98 @@
+# Docker Compose configuration for Jarvis Voice Assistant
+# Usage: docker-compose up -d
+
+services:
+  jarvis:
+    build: .
+    container_name: jarvis-assistant
+    restart: unless-stopped
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+      - JARVIS_ENV=production
+      # AI Services (required)
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      # Weather (optional)
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY:-}
+      # News (optional)
+      - NEWS_API_KEY=${NEWS_API_KEY:-}
+      # Email (optional)
+      - SMTP_EMAIL=${SMTP_EMAIL:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      # Messaging
+      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID:-}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN:-}
+      - TWILIO_WHATSAPP_FROM=${TWILIO_WHATSAPP_FROM:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      # Wake Word (optional)
+      - PICOVOICE_ACCESS_KEY=${PICOVOICE_ACCESS_KEY:-}
+      # Smart Home (optional)
+      - HUE_BRIDGE_IP=${HUE_BRIDGE_IP:-}
+      - HA_BASE_URL=${HA_BASE_URL:-}
+      - HA_TOKEN=${HA_TOKEN:-}
+      # Dashboard
+      - JARVIS_LOG=/home/jarvis/.jarvis/jarvis.log
+    volumes:
+      # Persist jarvis data
+      - jarvis-data:/home/jarvis/.jarvis
+      # Audio devices (for wake word and speech)
+      - /dev/snd:/dev/snd:rw
+      # Pulse audio socket (if using)
+      - /run/user/1000/pulse:/run/user/1000/pulse:ro
+    devices:
+      # Microphone
+      - /dev/snd:/dev/snd:rw
+    network_mode: host
+    # Alternative: bridge network with port mapping
+    # ports:
+    #   - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/api/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+
+  # Optional: Prometheus for metrics collection
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: jarvis-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    depends_on:
+      - jarvis
+
+  # Optional: Grafana for visualization
+  grafana:
+    image: grafana/grafana:latest
+    container_name: jarvis-grafana
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+volumes:
+  jarvis-data:
+  prometheus-data:
+  grafana-data:

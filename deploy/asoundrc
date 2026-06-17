@@ -1,0 +1,37 @@
+# ~/.asoundrc — ALSA configuration for USB sound adapter
+# Copy this file to ~/.asoundrc on the Raspberry Pi
+#
+# Routes both capture (BOYA BY-M1 mic) and playback (Quantron speakers)
+# through the USB sound adapter (C-Media chipset).
+#
+# Find your card number with: arecord -l / aplay -l
+# Replace "1" below with your actual USB card number.
+
+pcm.!default {
+    type asym
+    playback.pcm "usb_playback"
+    capture.pcm "usb_capture"
+}
+
+ctl.!default {
+    type hw
+    card 1
+}
+
+pcm.usb_playback {
+    type plug
+    slave {
+        pcm "hw:1,0"
+        rate 44100
+        channels 2
+    }
+}
+
+pcm.usb_capture {
+    type plug
+    slave {
+        pcm "hw:1,0"
+        rate 16000
+        channels 1
+    }
+}

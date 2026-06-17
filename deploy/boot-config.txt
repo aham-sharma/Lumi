@@ -1,0 +1,22 @@
+# Raspberry Pi /boot/config.txt additions for Jarvis
+# Add these lines to /boot/config.txt (or /boot/firmware/config.txt on newer Pi OS)
+
+# ── Disable built-in audio (using USB sound adapter instead) ─────────────
+dtparam=audio=off
+
+# ── Enable SPI for WS2812B LED ring on GPIO10 ───────────────────────────
+dtparam=spi=on
+
+# ── GPU memory split (leave enough for display, save RAM for Jarvis) ─────
+gpu_mem=64
+
+# ── HDMI display settings for 7-inch 1024x600 IPS display ───────────────
+hdmi_group=2
+hdmi_mode=87
+hdmi_cvt=1024 600 60 6 0 0 0
+hdmi_drive=2
+
+# ── Overclock (conservative, safe with official power supply) ────────────
+# Uncomment these if you want slightly better performance:
+# arm_freq=1800
+# over_voltage=2
